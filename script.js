@@ -1,6 +1,6 @@
 /**
  * Ariel's Birthday Website - Interactive Script
- * Features: Confetti celebration, flip cards, modal drawer
+ * Stage-based interactive birthday card experience
  * No dependencies - vanilla JS only
  */
 
@@ -17,17 +17,18 @@
             this.particles = [];
             this.animationId = null;
             this.isActive = false;
+            // Warm celebratory colors matching the crimson/gold theme
             this.colors = [
-                '#EC4899', // Pink
-                '#F472B6', // Light pink
-                '#A855F7', // Purple
-                '#D946EF', // Fuchsia
-                '#FDE047', // Gold
-                '#86EFAC', // Sage green
-                '#FBBF24', // Amber
-                '#FB7185', // Rose
+                '#7d1128', // Deep crimson
+                '#a61e3d', // Crimson light
+                '#c41e3a', // Bright crimson
+                '#c9a84c', // Warm gold
+                '#d4a537', // Antique gold
+                '#fdfbf7', // Cream
+                '#fff8f0', // Warm paper
+                '#e8d5c4', // Warm sand
             ];
-            this.shapes = ['circle', 'square', 'triangle', 'heart', 'star'];
+            this.shapes = ['circle', 'square', 'rectangle', 'heart', 'star', 'confetti'];
 
             if (this.canvas) {
                 this.resize();
@@ -43,19 +44,23 @@
 
         createParticle(x, y) {
             const shape = this.shapes[Math.floor(Math.random() * this.shapes.length)];
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 8 + 6;
             return {
                 x: x || Math.random() * this.canvas.width,
                 y: y || -20,
-                vx: (Math.random() - 0.5) * 6,
-                vy: Math.random() * 3 + 2,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 5,
                 rotation: Math.random() * 360,
-                rotationSpeed: (Math.random() - 0.5) * 10,
-                size: Math.random() * 8 + 6,
+                rotationSpeed: (Math.random() - 0.5) * 15,
+                size: Math.random() * 10 + 6,
                 color: this.colors[Math.floor(Math.random() * this.colors.length)],
                 shape: shape,
                 opacity: 1,
-                gravity: 0.08 + Math.random() * 0.05,
-                drift: (Math.random() - 0.5) * 0.3
+                gravity: 0.12 + Math.random() * 0.08,
+                drift: (Math.random() - 0.5) * 0.5,
+                wobble: Math.random() * Math.PI * 2,
+                wobbleSpeed: (Math.random() - 0.5) * 0.1
             };
         }
 
@@ -66,11 +71,10 @@
         }
 
         spawnContinuous() {
-            // Spawn from top edges
             const side = Math.random() < 0.5 ? 'left' : 'right';
             const x = side === 'left'
-                ? Math.random() * (this.canvas.width * 0.3)
-                : this.canvas.width - Math.random() * (this.canvas.width * 0.3);
+                ? Math.random() * (this.canvas.width * 0.25)
+                : this.canvas.width - Math.random() * (this.canvas.width * 0.25);
             this.particles.push(this.createParticle(x, -20));
         }
 
@@ -92,17 +96,12 @@
                 case 'square':
                     this.ctx.fillRect(-s / 2, -s / 2, s, s);
                     break;
-                case 'triangle':
-                    this.ctx.beginPath();
-                    this.ctx.moveTo(0, -s / 2);
-                    this.ctx.lineTo(s / 2, s / 2);
-                    this.ctx.lineTo(-s / 2, s / 2);
-                    this.ctx.closePath();
-                    this.ctx.fill();
+                case 'rectangle':
+                    this.ctx.fillRect(-s / 2, -s / 3, s, s * 0.6);
                     break;
                 case 'heart':
                     this.ctx.beginPath();
-                    const h = s * 0.6;
+                    const h = s * 0.7;
                     this.ctx.moveTo(0, h / 3);
                     this.ctx.bezierCurveTo(-h, -h / 2, -h, -h, 0, h);
                     this.ctx.bezierCurveTo(h, -h, h, -h / 2, 0, h / 3);
@@ -118,6 +117,11 @@
                     this.ctx.closePath();
                     this.ctx.fill();
                     break;
+                case 'confetti':
+                default:
+                    // Thin rectangle like confetti paper
+                    this.ctx.fillRect(-s / 2, -s / 6, s, s / 3);
+                    break;
             }
             this.ctx.restore();
         }
@@ -128,21 +132,22 @@
             this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
             // Spawn new particles during active celebration
-            if (this.isActive && Math.random() < 0.3) {
+            if (this.isActive && Math.random() < 0.4) {
                 this.spawnContinuous();
             }
 
             // Update and draw particles
             this.particles = this.particles.filter(p => {
-                p.x += p.vx + p.drift;
+                p.x += p.vx + p.drift + Math.sin(p.wobble) * 0.5;
                 p.y += p.vy;
                 p.vy += p.gravity;
                 p.rotation += p.rotationSpeed;
-                p.opacity -= 0.005;
+                p.wobble += p.wobbleSpeed;
+                p.opacity -= 0.006;
 
                 this.drawParticle(p);
 
-                return p.opacity > 0 && p.y < this.canvas.height + 50;
+                return p.opacity > 0 && p.y < this.canvas.height + 100;
             });
 
             if (this.particles.length > 0 || this.isActive) {
@@ -159,12 +164,14 @@
             // Initial burst at click position or center
             const burstX = x !== undefined ? x : this.canvas.width / 2;
             const burstY = y !== undefined ? y : this.canvas.height / 3;
-            this.spawnBurst(80, burstX, burstY);
+            this.spawnBurst(100, burstX, burstY);
 
-            // Secondary bursts
-            setTimeout(() => this.spawnBurst(40, burstX - 100, burstY + 50), 100);
-            setTimeout(() => this.spawnBurst(40, burstX + 100, burstY + 50), 200);
-            setTimeout(() => this.spawnBurst(30, burstX, burstY - 50), 300);
+            // Secondary bursts staggered
+            setTimeout(() => this.spawnBurst(50, burstX - 120, burstY + 60), 80);
+            setTimeout(() => this.spawnBurst(50, burstX + 120, burstY + 60), 160);
+            setTimeout(() => this.spawnBurst(40, burstX, burstY - 80), 240);
+            setTimeout(() => this.spawnBurst(30, burstX - 60, burstY - 40), 320);
+            setTimeout(() => this.spawnBurst(30, burstX + 60, burstY - 40), 400);
 
             if (!this.animationId) {
                 this.update();
@@ -175,7 +182,7 @@
                 this.isActive = false;
                 setTimeout(() => {
                     this.canvas.classList.remove('active');
-                }, 3000);
+                }, 4000);
             }, 3000);
         }
 
@@ -194,109 +201,236 @@
     }
 
     // ========================================
-    // FLIP CARD MANAGER
+    // STAGE MANAGER
     // ========================================
-    class FlipCardManager {
+    class StageManager {
         constructor() {
-            this.cards = document.querySelectorAll('.flip-card');
+            this.stages = {
+                intro: document.getElementById('stage-intro'),
+                no: document.getElementById('stage-no'),
+                envelope: document.getElementById('stage-envelope'),
+                letter: document.getElementById('stage-letter')
+            };
+            this.currentStage = 'intro';
+            this.envelope = document.getElementById('envelope');
+            this.letterContainer = document.getElementById('letter-container');
+            this.letterPaper = document.getElementById('letter-paper');
+            this.letterContentCollapsed = document.getElementById('letter-content-collapsed');
+            this.letterContentExpanded = document.getElementById('letter-content-expanded');
+            this.btnOpenEnvelope = document.getElementById('btn-open-envelope');
+
             this.init();
         }
 
         init() {
-            this.cards.forEach(card => {
-                // Click/tap handler
-                card.addEventListener('click', () => this.toggle(card));
-                // Keyboard handler
-                card.addEventListener('keydown', (e) => {
+            // Intro stage buttons
+            const btnYes = document.getElementById('btn-yes');
+            const btnNo = document.getElementById('btn-no');
+
+            if (btnYes) {
+                btnYes.addEventListener('click', () => this.goToStage('envelope'));
+                btnYes.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        this.toggle(card);
+                        this.goToStage('envelope');
                     }
                 });
-            });
-        }
-
-        toggle(card) {
-            const isFlipped = card.dataset.flipped === 'true';
-            card.dataset.flipped = !isFlipped;
-
-            // Add haptic feedback on supported devices
-            if (navigator.vibrate) {
-                navigator.vibrate(10);
             }
-        }
-    }
 
-    // ========================================
-    // MODAL DRAWER MANAGER
-    // ========================================
-    class ModalManager {
-        constructor() {
-            this.modal = document.getElementById('noteModal');
-            this.openBtn = document.getElementById('openNoteBtn');
-            this.closeBtn = document.getElementById('closeNoteBtn');
-            this.lastFocused = null;
-            this.init();
-        }
+            if (btnNo) {
+                btnNo.addEventListener('click', () => this.goToStage('no'));
+                btnNo.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.goToStage('no');
+                    }
+                });
+            }
 
-        init() {
-            if (!this.modal || !this.openBtn || !this.closeBtn) return;
+            // No prank stage - back button
+            const btnBack = document.getElementById('btn-back');
+            if (btnBack) {
+                btnBack.addEventListener('click', () => this.goToStage('intro'));
+                btnBack.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.goToStage('intro');
+                    }
+                });
+            }
 
-            this.openBtn.addEventListener('click', () => this.open());
-            this.closeBtn.addEventListener('click', () => this.close());
-            this.modal.addEventListener('click', (e) => {
-                if (e.target === this.modal) this.close();
-            });
+            // Envelope stage
+            if (this.envelope) {
+                // Click to open
+                this.envelope.addEventListener('click', () => this.openEnvelope());
+                this.envelope.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.openEnvelope();
+                    }
+                });
+            }
 
-            // Keyboard navigation
+            // Open envelope button (appears after envelope opens)
+            if (this.btnOpenEnvelope) {
+                this.btnOpenEnvelope.addEventListener('click', () => this.goToStage('letter'));
+                this.btnOpenEnvelope.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.goToStage('letter');
+                    }
+                });
+            }
+
+            // Letter stage - tap to expand
+            if (this.letterPaper) {
+                this.letterPaper.addEventListener('click', () => this.expandLetter());
+                this.letterPaper.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.expandLetter();
+                    }
+                });
+            }
+
+            // Celebrate button in letter
+            const btnCelebrate = document.getElementById('btn-celebrate');
+            if (btnCelebrate) {
+                btnCelebrate.addEventListener('click', () => this.triggerCelebration(btnCelebrate));
+                btnCelebrate.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.triggerCelebration(btnCelebrate);
+                    }
+                });
+            }
+
+            // Handle escape key to go back
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && !this.modal.hidden) {
-                    this.close();
-                }
-                // Trap focus within modal
-                if (e.key === 'Tab' && !this.modal.hidden) {
-                    this.trapFocus(e);
+                if (e.key === 'Escape') {
+                    this.handleEscape();
                 }
             });
         }
 
-        open() {
-            this.lastFocused = document.activeElement;
-            this.modal.hidden = false;
-            // Force reflow for animation
-            this.modal.offsetHeight;
-            document.body.style.overflow = 'hidden';
-            this.closeBtn.focus();
-            this.announce('Birthday note opened');
+        goToStage(stageName) {
+            if (!this.stages[stageName]) return;
+
+            // Hide current stage
+            if (this.stages[this.currentStage]) {
+                this.stages[this.currentStage].hidden = true;
+            }
+
+            // Show new stage
+            this.stages[stageName].hidden = false;
+            this.currentStage = stageName;
+
+            // Scroll to top for new stage
+            window.scrollTo(0, 0);
+
+            // Special handling for envelope stage
+            if (stageName === 'envelope') {
+                // Reset envelope state
+                this.envelope.classList.remove('opened');
+                this.btnOpenEnvelope.hidden = true;
+            }
+
+            // Special handling for letter stage
+            if (stageName === 'letter') {
+                this.resetLetter();
+            }
+
+            // Announce for accessibility
+            this.announceStageChange(stageName);
         }
 
-        close() {
-            this.modal.hidden = true;
-            document.body.style.overflow = '';
-            if (this.lastFocused) {
-                this.lastFocused.focus();
+        openEnvelope() {
+            if (!this.envelope) return;
+            this.envelope.classList.add('opened');
+
+            // Show the "Click here to open" button after envelope animation
+            setTimeout(() => {
+                this.btnOpenEnvelope.hidden = false;
+                this.btnOpenEnvelope.focus();
+            }, 600);
+
+            // Haptic feedback
+            if (navigator.vibrate) {
+                navigator.vibrate([30, 20, 30]);
             }
-            this.announce('Birthday note closed');
         }
 
-        trapFocus(e) {
-            const focusableElements = this.modal.querySelectorAll(
-                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-            );
-            const firstElement = focusableElements[0];
-            const lastElement = focusableElements[focusableElements.length - 1];
+        expandLetter() {
+            if (!this.letterContentCollapsed || !this.letterContentExpanded) return;
 
-            if (e.shiftKey && document.activeElement === firstElement) {
-                e.preventDefault();
-                lastElement.focus();
-            } else if (!e.shiftKey && document.activeElement === lastElement) {
-                e.preventDefault();
-                firstElement.focus();
+            this.letterContentCollapsed.classList.add('hidden');
+            this.letterContentExpanded.classList.remove('hidden');
+
+            // Focus the celebrate button for accessibility
+            const btnCelebrate = document.getElementById('btn-celebrate');
+            if (btnCelebrate) {
+                setTimeout(() => btnCelebrate.focus(), 300);
             }
+
+            // Haptic feedback
+            if (navigator.vibrate) {
+                navigator.vibrate(40);
+            }
+        }
+
+        resetLetter() {
+            if (this.letterContentCollapsed && this.letterContentExpanded) {
+                this.letterContentCollapsed.classList.remove('hidden');
+                this.letterContentExpanded.classList.add('hidden');
+            }
+        }
+
+        triggerCelebration(button) {
+            if (window.confettiSystem) {
+                const rect = button.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top;
+                window.confettiSystem.start(x, y);
+            }
+
+            // Button feedback
+            button.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                button.style.transform = '';
+            }, 150);
+
+            // Haptic feedback
+            if (navigator.vibrate) {
+                navigator.vibrate([50, 30, 50, 30, 100]);
+            }
+        }
+
+        handleEscape() {
+            switch (this.currentStage) {
+                case 'no':
+                    this.goToStage('intro');
+                    break;
+                case 'envelope':
+                    this.goToStage('intro');
+                    break;
+                case 'letter':
+                    this.goToStage('envelope');
+                    break;
+            }
+        }
+
+        announceStageChange(stageName) {
+            const messages = {
+                intro: 'Birthday card introduction',
+                no: 'Playful dare screen',
+                envelope: 'Crimson envelope with wax seal',
+                letter: 'Birthday letter opened'
+            };
+            const message = messages[stageName] || 'Stage changed';
+            this.announce(message);
         }
 
         announce(message) {
-            // Create or update live region for screen readers
             let liveRegion = document.getElementById('a11y-live');
             if (!liveRegion) {
                 liveRegion = document.createElement('div');
@@ -312,141 +446,36 @@
     }
 
     // ========================================
-    // SCROLL REVEAL ANIMATIONS
-    // ========================================
-    class ScrollReveal {
-        constructor() {
-            this.elements = document.querySelectorAll('.scrap-card');
-            this.observer = null;
-            this.init();
-        }
-
-        init() {
-            if ('IntersectionObserver' in window) {
-                this.observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.style.opacity = '1';
-                            entry.target.style.transform = 'translateY(0) rotate(var(--rotate, 0deg))';
-                            this.observer.unobserve(entry.target);
-                        }
-                    });
-                }, {
-                    threshold: 0.1,
-                    rootMargin: '0px 0px -50px 0px'
-                });
-
-                this.elements.forEach(el => {
-                    el.style.opacity = '0';
-                    el.style.transform = 'translateY(30px) rotate(var(--rotate, 0deg))';
-                    el.style.transition = 'opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
-                    this.observer.observe(el);
-                });
-            } else {
-                // Fallback: show all immediately
-                this.elements.forEach(el => {
-                    el.style.opacity = '1';
-                    el.style.transform = 'translateY(0) rotate(var(--rotate, 0deg))';
-                });
-            }
-        }
-    }
-
-    // ========================================
-    // PARALLAX SPARKLES
-    // ========================================
-    class ParallaxSparkles {
-        constructor() {
-            this.sparkles = document.querySelector('.hero-sparkles');
-            this.hero = document.querySelector('.hero');
-            this.init();
-        }
-
-        init() {
-            if (!this.sparkles || !this.hero) return;
-
-            let ticking = false;
-            const handleScroll = () => {
-                if (!ticking) {
-                    requestAnimationFrame(() => {
-                        const scrollY = window.scrollY;
-                        const heroHeight = this.hero.offsetHeight;
-                        const progress = Math.min(scrollY / heroHeight, 1);
-                        this.sparkles.style.transform = `translateY(${scrollY * 0.3}px) rotate(${progress * 180}deg)`;
-                        this.sparkles.style.opacity = 0.6 * (1 - progress * 0.5);
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
-            };
-
-            window.addEventListener('scroll', handleScroll, { passive: true });
-        }
-    }
-
-    // ========================================
     // INITIALIZATION
     // ========================================
     document.addEventListener('DOMContentLoaded', () => {
-        // Initialize all systems
-        const confetti = new ConfettiSystem('confetti-canvas');
-        const flipCards = new FlipCardManager();
-        const modal = new ModalManager();
-        const scrollReveal = new ScrollReveal();
-        const parallax = new ParallaxSparkles();
+        // Initialize confetti system
+        window.confettiSystem = new ConfettiSystem('confetti-canvas');
 
-        // Celebrate button handler
-        const celebrateBtn = document.getElementById('celebrateBtn');
-        if (celebrateBtn) {
-            celebrateBtn.addEventListener('click', (e) => {
-                const rect = celebrateBtn.getBoundingClientRect();
-                const x = rect.left + rect.width / 2;
-                const y = rect.top;
-                confetti.start(x, y);
+        // Initialize stage manager
+        window.stageManager = new StageManager();
 
-                // Button feedback
-                celebrateBtn.style.transform = 'scale(0.95)';
-                setTimeout(() => {
-                    celebrateBtn.style.transform = '';
-                }, 150);
-            });
+        // Show intro stage initially
+        const introStage = document.getElementById('stage-intro');
+        if (introStage) {
+            introStage.hidden = false;
         }
 
-        // Add entrance animation to hero content
-        const heroContent = document.querySelector('.hero-content');
-        if (heroContent) {
-            heroContent.style.opacity = '0';
-            heroContent.style.transform = 'translateY(30px)';
-            heroContent.style.transition = 'opacity 0.8s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        // Add entrance animation to intro stage card
+        const introCard = introStage?.querySelector('.stage-card');
+        if (introCard) {
+            introCard.style.transform = 'scale(0.9) translateY(30px)';
+            introCard.style.opacity = '0';
+            introCard.style.transition = 'transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease';
 
             requestAnimationFrame(() => {
-                heroContent.style.opacity = '1';
-                heroContent.style.transform = 'translateY(0)';
+                introCard.style.transform = 'scale(1) translateY(0)';
+                introCard.style.opacity = '1';
             });
-        }
-
-        // Add subtle entrance to banner
-        const banner = document.querySelector('.birthday-banner');
-        if (banner) {
-            banner.style.opacity = '0';
-            banner.style.transform = 'translateY(20px)';
-            banner.style.transition = 'opacity 0.8s ease 0.3s, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s';
-
-            const bannerObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                        bannerObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            bannerObserver.observe(banner);
         }
 
         // Log successful initialization
-        console.log('🎂 Ariel\'s Birthday Website loaded successfully!');
+        console.log('🎂 Ariel\'s Birthday Card loaded successfully!');
     });
 
     // ========================================
