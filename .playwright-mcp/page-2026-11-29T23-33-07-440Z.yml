@@ -1,0 +1,44 @@
+- generic [active]:
+  - dialog "HEY!! HAPPY BIRTHDAY ARIEL" [ref=f3e1]:
+    - generic [ref=f3e3]:
+      - heading "HEY!! HAPPY BIRTHDAY ARIEL" [level=1] [ref=f3e4]
+      - paragraph [ref=f3e5]: I made something for you
+      - paragraph [ref=f3e6]: Do you want to see it?
+      - generic [ref=f3e7]:
+        - button "Yes, I want to see it" [ref=f3e8] [cursor=pointer]:
+          - generic [ref=f3e9]: "Yes"
+        - button "No, I do not want to see it" [ref=f3e10] [cursor=pointer]:
+          - generic [ref=f3e11]: "No"
+  - tab "Sister Bond" [selected] [ref=f3e76] [cursor=pointer]
+  - tab "Birthday Wishes" [ref=f3e77] [cursor=pointer]
+  - tab "Distance Proof" [ref=f3e78] [cursor=pointer]
+  - tab "Bonus Note" [ref=f3e79] [cursor=pointer]
+  - tabpanel "Sister Bond" [ref=f3e16]:
+    - generic [ref=f3e17]:
+      - article [ref=f3e18] [cursor=pointer]:
+        - generic [ref=f3e19]:
+          - generic [ref=f3e20]:
+            - heading "First Memory" [level=3] [ref=f3e22]
+            - paragraph [ref=f3e23]: Click to reveal
+          - generic [ref=f3e24]:
+            - heading "First Memory" [level=3] [ref=f3e25]
+            - paragraph [ref=f3e26]: The time you waited up for my 3 AM call just to hear about my terrible day. You listened without judgment and made me laugh until I forgot why I was upset. That was the moment I knew distance could never break us.
+      - article [ref=f3e27] [cursor=pointer]:
+        - generic [ref=f3e28]:
+          - generic [ref=f3e29]:
+            - heading "Inside Joke" [level=3] [ref=f3e31]
+            - paragraph [ref=f3e32]: Click to reveal
+          - generic [ref=f3e33]:
+            - heading "Inside Joke" [level=3] [ref=f3e34]
+            - paragraph [ref=f3e35]: Our conspiracy theory about the neighbor cat being a secret agent. Three years later and we still text each other "updates" whenever we see a black cat. Some bonds are built on the silliest foundations.
+      - article [ref=f3e36] [cursor=pointer]:
+        - generic [ref=f3e37]:
+          - generic [ref=f3e38]:
+            - heading "The Promise" [level=3] [ref=f3e40]
+            - paragraph [ref=f3e41]: Click to reveal
+          - generic [ref=f3e42]:
+            - heading "The Promise" [level=3] [ref=f3e43]
+            - paragraph [ref=f3e44]: We promised to visit each other every year no matter what. Life got busy but we kept that promise. Next year is already booked. Some promises are too important to break.
+  - button "Replay the intro and envelope flow" [ref=f3e82] [cursor=pointer]:
+    - generic [ref=f3e83]: Replay Intro
+  - status [ref=f3e67]: Replaying birthday card from the beginning
