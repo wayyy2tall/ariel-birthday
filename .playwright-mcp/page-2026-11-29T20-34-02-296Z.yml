@@ -1,0 +1,10 @@
+- generic [ref=f1e1]:
+  - dialog [ref=f1e30]:
+    - generic [ref=f1e31]:
+      - button "Click to open the envelope" [ref=f1e32] [cursor=pointer]:
+        - generic [ref=f1e33]: A
+      - generic [ref=f1e43]:
+        - paragraph [ref=f1e44]: A special letter for you
+        - button "Open the envelope" [active] [ref=f1e45] [cursor=pointer]:
+          - generic [ref=f1e46]: Click here to open
+  - status [ref=f1e29]: Birthday letter opened

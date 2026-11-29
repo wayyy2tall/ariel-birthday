@@ -1,0 +1,13 @@
+- generic [active] [ref=f3e1]:
+  - button "No, I don't want to see it" [ref=f3e11] [cursor=pointer]:
+    - generic [ref=f3e12]: "No"
+  - dialog [ref=f3e17]:
+    - generic [ref=f3e18]:
+      - button "Click to open the envelope" [ref=f3e19] [cursor=pointer]:
+        - generic [ref=f3e20]: A
+        - paragraph [ref=f3e30]: I can’t wait for the day we celebrate together in person again. Until then, know that I’m always here, cheering for you, loving you, and missing you in the best way. Happiest birthday, my long-distance bestie. No distance can ever change what you mean to me.
+      - generic [ref=f3e31]:
+        - paragraph [ref=f3e32]: A special letter for you
+        - button "Open the envelope" [ref=f3e33] [cursor=pointer]:
+          - generic [ref=f3e34]: Click here to open
+  - status [ref=f3e39]: Crimson envelope with wax seal

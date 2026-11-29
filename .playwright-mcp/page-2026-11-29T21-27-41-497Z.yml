@@ -1,0 +1,7 @@
+- generic [active] [ref=f2e1]:
+  - button "Open the envelope" [ref=f2e33] [cursor=pointer]:
+    - generic [ref=f2e34]: Click here to open
+  - dialog "Dearest Ariel," [ref=f2e40]:
+    - button "Tap to read the full letter" [ref=f2e43] [cursor=pointer]:
+      - paragraph [ref=f2e45]: Tap the letter to read →
+  - status [ref=f2e39]: Birthday letter opened

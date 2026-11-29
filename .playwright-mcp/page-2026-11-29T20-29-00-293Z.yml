@@ -1,0 +1,13 @@
+- generic [active] [ref=e1]:
+  - button "Yes, I want to see it" [ref=e9] [cursor=pointer]:
+    - generic [ref=e10]: "Yes"
+  - button "No, I don't want to see it" [ref=e11] [cursor=pointer]:
+    - generic [ref=e12]: "No"
+  - dialog "HOW DARE YOU!!!" [ref=e17]:
+    - generic [ref=e19]:
+      - generic [aria-hidden] [ref=e20]: 🎈
+      - heading "HOW DARE YOU!!!" [level=1] [ref=e21]
+      - paragraph [ref=e22]: This is a birthday card, not a negotiation! 😤
+      - button "Go back and say yes" [ref=e23] [cursor=pointer]:
+        - generic [ref=e24]: Click back →
+  - status [ref=e29]: Playful dare screen

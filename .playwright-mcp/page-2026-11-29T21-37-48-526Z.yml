@@ -1,0 +1,5 @@
+- generic [active] [ref=f3e1]:
+  - dialog "Dearest Ariel," [ref=f3e40]:
+    - button "Tap to read the full letter" [ref=f3e43] [cursor=pointer]:
+      - paragraph [ref=f3e45]: Tap the letter to read →
+  - status [ref=f3e39]: Birthday letter opened

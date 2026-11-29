@@ -219,6 +219,12 @@
             this.letterContentExpanded = document.getElementById('letter-content-expanded');
             this.btnOpenEnvelope = document.getElementById('btn-open-envelope');
 
+            // New interactive elements
+            this.tabButtons = document.querySelectorAll('.tab-btn');
+            this.tabPanels = document.querySelectorAll('.tab-panel');
+            this.memoryCards = document.querySelectorAll('.memory-card');
+            this.btnReplay = document.getElementById('btn-replay');
+
             this.init();
         }
 
@@ -305,12 +311,144 @@
                 });
             }
 
+            // ========================================
+            // NEW: Tab Navigation
+            // ========================================
+            this.tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => this.switchTab(btn.dataset.tab));
+                btn.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.switchTab(btn.dataset.tab);
+                    }
+                    // Arrow key navigation between tabs
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        this.navigateTabs(e.key === 'ArrowRight' ? 1 : -1, btn);
+                    }
+                });
+            });
+
+            // ========================================
+            // NEW: Memory Card Flip Interactions
+            // ========================================
+            this.memoryCards.forEach(card => {
+                card.addEventListener('click', () => this.flipCard(card));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.flipCard(card);
+                    }
+                });
+            });
+
+            // ========================================
+            // NEW: Replay Intro Button
+            // ========================================
+            if (this.btnReplay) {
+                this.btnReplay.addEventListener('click', () => this.replayIntro());
+                this.btnReplay.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.replayIntro();
+                    }
+                });
+            }
+
             // Handle escape key to go back
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     this.handleEscape();
                 }
             });
+        }
+
+        // ========================================
+        // NEW: Tab Switching Logic
+        // ========================================
+        switchTab(tabName) {
+            // Update tab buttons
+            this.tabButtons.forEach(btn => {
+                const isActive = btn.dataset.tab === tabName;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-selected', isActive);
+            });
+
+            // Update tab panels
+            this.tabPanels.forEach(panel => {
+                const isActive = panel.id === `panel-${tabName}`;
+                panel.classList.toggle('active', isActive);
+                panel.classList.toggle('hidden', !isActive);
+            });
+
+            // Announce for accessibility
+            this.announce(`Switched to ${tabName.replace('-', ' ')} category`);
+
+            // Haptic feedback
+            if (navigator.vibrate) {
+                navigator.vibrate(20);
+            }
+        }
+
+        navigateTabs(direction, currentBtn) {
+            const tabs = Array.from(this.tabButtons);
+            const currentIndex = tabs.indexOf(currentBtn);
+            let newIndex = currentIndex + direction;
+
+            if (newIndex >= tabs.length) newIndex = 0;
+            if (newIndex < 0) newIndex = tabs.length - 1;
+
+            tabs[newIndex].focus();
+            this.switchTab(tabs[newIndex].dataset.tab);
+        }
+
+        // ========================================
+        // NEW: Card Flip Logic
+        // ========================================
+        flipCard(card) {
+            const isFlipped = card.dataset.flipped === 'true';
+            card.dataset.flipped = (!isFlipped).toString();
+
+            // Announce for accessibility
+            const cardTitle = card.querySelector('.card-title')?.textContent || 'memory card';
+            this.announce(isFlipped ? `${cardTitle} closed` : `${cardTitle} revealed`);
+
+            // Haptic feedback
+            if (navigator.vibrate) {
+                navigator.vibrate([30, 10, 30]);
+            }
+        }
+
+        // ========================================
+        // NEW: Replay Intro Flow
+        // ========================================
+        replayIntro() {
+            // Hide current letter stage
+            if (this.stages[this.currentStage]) {
+                this.stages[this.currentStage].hidden = true;
+            }
+
+            // Reset letter state
+            this.resetLetter();
+
+            // Reset tabs to first tab
+            this.switchTab('sister-bond');
+
+            // Reset all memory cards to unflipped
+            this.memoryCards.forEach(card => {
+                card.dataset.flipped = 'false';
+            });
+
+            // Go to intro stage
+            this.goToStage('intro');
+
+            // Announce for accessibility
+            this.announce('Replaying birthday card from the beginning');
+
+            // Haptic feedback
+            if (navigator.vibrate) {
+                navigator.vibrate([50, 30, 50]);
+            }
         }
 
         goToStage(stageName) {

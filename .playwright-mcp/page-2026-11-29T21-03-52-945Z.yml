@@ -1,0 +1,15 @@
+- generic [ref=f5e1]:
+  - dialog "Dearest Ariel," [ref=f5e39]:
+    - button "Tap to read the full letter" [ref=f5e42] [cursor=pointer]:
+      - generic [ref=f5e43]:
+        - heading "Dearest Ariel," [level=2] [ref=f5e44]
+        - generic [ref=f5e45]:
+          - paragraph [ref=f5e46]: "\"Happy Birthday to my best friend, the one who has stayed close to my heart no matter how many miles stand between us. It’s crazy how distance has never changed what we are. Even though we don’t get to see each other every day, you’ve always been the constant in my life—the person I run to with my stories, my laughter, my worries, and even the things I don’t tell anyone else.\""
+          - paragraph [ref=f5e47]: You have this quiet way of making everything better. Not with grand gestures, but with the way you listen — really listen. The way you remember the small things. The way you create space for people to be exactly who they are, no performance needed.
+          - paragraph [ref=f5e48]: This past year, I've watched you navigate things with a grace that doesn't shout but speaks volumes. You've grown in ways that matter — the kind that shows up in how you treat yourself, how you set boundaries, how you choose what deserves your energy.
+          - paragraph [ref=f5e49]: "So this birthday, my wish for you isn't about big achievements or milestone moments (though those will come). It's simpler: I hope you feel deeply celebrated today. I hope you rest without guilt. I hope you eat the cake, take up space, and know — truly know — that you are loved, exactly as you are."
+        - paragraph [ref=f5e50]: With so much love,
+        - paragraph [ref=f5e51]: Your biggest fan 💛
+        - button "Celebrate with confetti" [active] [ref=f5e52]:
+          - generic [ref=f5e53]: Click here to celebrate 🎉
+  - status [ref=f5e38]: Birthday letter opened

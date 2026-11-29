@@ -1,0 +1,15 @@
+- generic [ref=f1e1]:
+  - dialog "Dearest Ariel," [ref=f1e51]:
+    - button "Tap to read the full letter" [ref=f1e54] [cursor=pointer]:
+      - generic [ref=f1e61]:
+        - heading "Dearest Ariel," [level=2] [ref=f1e62]
+        - generic [ref=f1e63]:
+          - paragraph [ref=f1e64]: I've been thinking about what to write in this space — something that captures what you mean to the people lucky enough to know you. The truth is, there aren't enough words, but I'll try.
+          - paragraph [ref=f1e65]: You have this quiet way of making everything better. Not with grand gestures, but with the way you listen — really listen. The way you remember the small things. The way you create space for people to be exactly who they are, no performance needed.
+          - paragraph [ref=f1e66]: This past year, I've watched you navigate things with a grace that doesn't shout but speaks volumes. You've grown in ways that matter — the kind that shows up in how you treat yourself, how you set boundaries, how you choose what deserves your energy.
+          - paragraph [ref=f1e67]: "So this birthday, my wish for you isn't about big achievements or milestone moments (though those will come). It's simpler: I hope you feel deeply celebrated today. I hope you rest without guilt. I hope you eat the cake, take up space, and know — truly know — that you are loved, exactly as you are."
+        - paragraph [ref=f1e68]: With so much love,
+        - paragraph [ref=f1e69]: Your biggest fan 💛
+        - button "Celebrate with confetti" [active] [ref=f1e70]:
+          - generic [ref=f1e71]: Click here to celebrate 🎉
+  - status [ref=f1e29]: Birthday letter opened

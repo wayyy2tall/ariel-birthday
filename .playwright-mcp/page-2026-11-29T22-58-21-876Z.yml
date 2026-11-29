@@ -1,0 +1,40 @@
+- generic [active]:
+  - dialog "HEY!! HAPPY BIRTHDAY ARIEL" [ref=f1e1]:
+    - generic [ref=f1e3]:
+      - heading "HEY!! HAPPY BIRTHDAY ARIEL" [level=1] [ref=f1e4]
+      - paragraph [ref=f1e5]: I made something for you
+      - paragraph [ref=f1e6]: Do you want to see it?
+      - generic [ref=f1e7]:
+        - button "Yes, I want to see it" [ref=f1e8] [cursor=pointer]:
+          - generic [ref=f1e9]: "Yes"
+        - button "No, I do not want to see it" [ref=f1e10] [cursor=pointer]:
+          - generic [ref=f1e11]: "No"
+  - button "Go back and say yes" [ref=f1e51] [cursor=pointer]:
+    - generic [ref=f1e52]: Click back
+  - tabpanel "Sister Bond" [ref=f1e16]:
+    - generic [ref=f1e17]:
+      - article [ref=f1e18] [cursor=pointer]:
+        - generic [ref=f1e19]:
+          - generic [ref=f1e20]:
+            - heading "First Memory" [level=3] [ref=f1e22]
+            - paragraph [ref=f1e23]: Click to reveal
+          - generic [ref=f1e24]:
+            - heading "First Memory" [level=3] [ref=f1e25]
+            - paragraph [ref=f1e26]: The time you waited up for my 3 AM call just to hear about my terrible day. You listened without judgment and made me laugh until I forgot why I was upset. That was the moment I knew distance could never break us.
+      - article [ref=f1e27] [cursor=pointer]:
+        - generic [ref=f1e28]:
+          - generic [ref=f1e29]:
+            - heading "Inside Joke" [level=3] [ref=f1e31]
+            - paragraph [ref=f1e32]: Click to reveal
+          - generic [ref=f1e33]:
+            - heading "Inside Joke" [level=3] [ref=f1e34]
+            - paragraph [ref=f1e35]: Our conspiracy theory about the neighbor cat being a secret agent. Three years later and we still text each other "updates" whenever we see a black cat. Some bonds are built on the silliest foundations.
+      - article [ref=f1e36] [cursor=pointer]:
+        - generic [ref=f1e37]:
+          - generic [ref=f1e38]:
+            - heading "The Promise" [level=3] [ref=f1e40]
+            - paragraph [ref=f1e41]: Click to reveal
+          - generic [ref=f1e42]:
+            - heading "The Promise" [level=3] [ref=f1e43]
+            - paragraph [ref=f1e44]: We promised to visit each other every year no matter what. Life got busy but we kept that promise. Next year is already booked. Some promises are too important to break.
+  - status [ref=f1e57]: Birthday card introduction

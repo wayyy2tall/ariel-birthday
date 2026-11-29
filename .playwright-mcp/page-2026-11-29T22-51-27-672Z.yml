@@ -1,0 +1,41 @@
+- generic [active]:
+  - button "Yes, I want to see it" [ref=e8] [cursor=pointer]:
+    - generic [ref=e9]: "Yes"
+  - button "No, I do not want to see it" [ref=e10] [cursor=pointer]:
+    - generic [ref=e11]: "No"
+  - dialog [ref=e58]:
+    - generic [ref=e59]:
+      - button "Click to open the envelope" [ref=e60] [cursor=pointer]:
+        - generic [ref=e61]: A
+        - paragraph [ref=e71]: I cant wait for the day we celebrate together in person again. Until then, know that Im always here, cheering for you, loving you, and missing you in the best way. Happiest birthday, my long-distance sister. No distance can ever change what you mean to me.
+      - generic [ref=e72]:
+        - paragraph [ref=e73]: A special letter for you
+        - button "Open the envelope" [ref=e74] [cursor=pointer]:
+          - generic [ref=e75]: Click here to open
+  - tabpanel "Sister Bond" [ref=e16]:
+    - generic [ref=e17]:
+      - article [ref=e18] [cursor=pointer]:
+        - generic [ref=e19]:
+          - generic [ref=e20]:
+            - heading "First Memory" [level=3] [ref=e22]
+            - paragraph [ref=e23]: Click to reveal
+          - generic [ref=e24]:
+            - heading "First Memory" [level=3] [ref=e25]
+            - paragraph [ref=e26]: The time you waited up for my 3 AM call just to hear about my terrible day. You listened without judgment and made me laugh until I forgot why I was upset. That was the moment I knew distance could never break us.
+      - article [ref=e27] [cursor=pointer]:
+        - generic [ref=e28]:
+          - generic [ref=e29]:
+            - heading "Inside Joke" [level=3] [ref=e31]
+            - paragraph [ref=e32]: Click to reveal
+          - generic [ref=e33]:
+            - heading "Inside Joke" [level=3] [ref=e34]
+            - paragraph [ref=e35]: Our conspiracy theory about the neighbor cat being a secret agent. Three years later and we still text each other "updates" whenever we see a black cat. Some bonds are built on the silliest foundations.
+      - article [ref=e36] [cursor=pointer]:
+        - generic [ref=e37]:
+          - generic [ref=e38]:
+            - heading "The Promise" [level=3] [ref=e40]
+            - paragraph [ref=e41]: Click to reveal
+          - generic [ref=e42]:
+            - heading "The Promise" [level=3] [ref=e43]
+            - paragraph [ref=e44]: We promised to visit each other every year no matter what. Life got busy but we kept that promise. Next year is already booked. Some promises are too important to break.
+  - status [ref=e57]: Crimson envelope with wax seal

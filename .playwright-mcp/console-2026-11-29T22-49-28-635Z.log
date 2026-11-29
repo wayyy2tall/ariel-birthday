@@ -1,0 +1,10 @@
+[    3713ms] [LOG] 🎂 Ariel's Birthday Card loaded successfully! @ http://localhost:8080/script.js:616
+[    4371ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://localhost:8080/favicon.ico:1
+[  373917ms] [LOG] Panel 0: panel-sister-bond active: false hidden: true display: none visibility: hidden opacity: 0 @ :4
+[  373918ms] [LOG] Panel 1: panel-birthday-wishes active: false hidden: true display: none visibility: hidden opacity: 0 @ :4
+[  373920ms] [LOG] Panel 2: panel-distance-proof active: true hidden: false display: block visibility: visible opacity: 1 @ :4
+[  373921ms] [LOG] Panel 3: panel-bonus-note active: false hidden: true display: none visibility: hidden opacity: 0 @ :4
+[  373922ms] [LOG] Btn 0: sister-bond active: false @ :8
+[  373922ms] [LOG] Btn 1: birthday-wishes active: false @ :8
+[  373923ms] [LOG] Btn 2: distance-proof active: true @ :8
+[  373923ms] [LOG] Btn 3: bonus-note active: false @ :8

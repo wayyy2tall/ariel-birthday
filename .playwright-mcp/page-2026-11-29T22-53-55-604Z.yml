@@ -1,0 +1,53 @@
+- generic:
+  - dialog "Dearest Ariel" [ref=e80]:
+    - generic [ref=e81]:
+      - button "Tap to read the full letter" [ref=e83] [cursor=pointer]:
+        - generic [ref=e100]:
+          - heading "Dearest Ariel" [level=2] [ref=e101]
+          - generic [ref=e102]:
+            - paragraph [ref=e103]: Happy Birthday to my sister the one who has stayed close to my heart no matter how many miles stand between us. Its crazy how distance has never changed what we are. Even though we dont get to see each other every day, youve always been the constant in my life, the person I run to with my stories, my laughter, my worries, and even the things I dont tell anyone else.
+            - paragraph [ref=e104]: I miss you more than I say, but at the same time, Im so grateful for the bond we share, one that distance cant weaken and time cant erase. Youve been with me in spirit through every challenge and celebration, and I hope you know how much your presence, even from far away, means to me.
+            - paragraph [ref=e105]: On your birthday, Im sending you all my love wrapped in a giant virtual hug. I hope this year brings you moments that make your heart happy, success in everything you chase, and peace in every corner of your life. You deserve all the good things in this world, and I hope they find their way to you effortlessly.
+            - paragraph [ref=e106]: Thank you for being the sister who stayed. For understanding me even when were not speaking, for checking up on me at the right moments, for laughing with me through calls and texts, and for proving that a real bond doesnt need daily physical presence, it just needs genuine hearts.
+            - paragraph [ref=e107]: I cant wait for the day we celebrate together in person again. Until then, know that Im always here, cheering for you, loving you, and missing you in the best way. Happiest birthday, my long-distance sister. No distance can ever change what you mean to me.
+          - paragraph [ref=e108]: With so much love
+          - paragraph [ref=e109]: Your biggest fan
+          - button "Celebrate with confetti" [ref=e110]:
+            - generic [ref=e111]: Click here to celebrate
+      - generic "Interactive birthday memories" [ref=e86]:
+        - tablist "Memory categories" [ref=e87]:
+          - tab "Sister Bond" [ref=e88] [cursor=pointer]
+          - tab "Birthday Wishes" [active] [selected] [ref=e89] [cursor=pointer]
+          - tab "Distance Proof" [ref=e90] [cursor=pointer]
+          - tab "Bonus Note" [ref=e91] [cursor=pointer]
+        - tabpanel [ref=e92]:
+          - tabpanel "Birthday Wishes" [ref=e112]:
+            - generic [ref=e113]:
+              - article [ref=e114] [cursor=pointer]:
+                - generic [ref=e115]:
+                  - generic [ref=e116]:
+                    - heading "Wish One" [level=3] [ref=e118]
+                    - paragraph [ref=e119]: Click to reveal
+                  - generic [ref=e120]:
+                    - heading "Wish One" [level=3] [ref=e121]
+                    - paragraph [ref=e122]: May this year bring you a moment so perfect you want to freeze time. The kind where the sun hits just right, the coffee tastes exactly how you like it, and everything feels possible.
+              - article [ref=e123] [cursor=pointer]:
+                - generic [ref=e124]:
+                  - generic [ref=e125]:
+                    - heading "Wish Two" [level=3] [ref=e127]
+                    - paragraph [ref=e128]: Click to reveal
+                  - generic [ref=e129]:
+                    - heading "Wish Two" [level=3] [ref=e130]
+                    - paragraph [ref=e131]: Success that feels like yours. Not the kind measured by others, but the quiet pride of finishing something you started, learning something hard, or finally saying no to what drains you.
+              - article [ref=e132] [cursor=pointer]:
+                - generic [ref=e133]:
+                  - generic [ref=e134]:
+                    - heading "Wish Three" [level=3] [ref=e136]
+                    - paragraph [ref=e137]: Click to reveal
+                  - generic [ref=e138]:
+                    - heading "Wish Three" [level=3] [ref=e139]
+                    - paragraph [ref=e140]: Peace in the corners of your life that used to feel chaotic. A calm morning. A clear mind. A heart that rests easy. You have carried enough weight. This year, put some down.
+      - generic "Replay the birthday card" [ref=e93]:
+        - button "Replay the intro and envelope flow" [ref=e94] [cursor=pointer]:
+          - generic [ref=e95]: Replay Intro
+  - status [ref=e57]: Switched to birthday wishes category

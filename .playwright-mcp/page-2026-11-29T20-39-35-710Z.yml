@@ -1,0 +1,9 @@
+- generic [ref=f2e1]:
+  - dialog "HOW DARE YOU!!!" [ref=f2e18]:
+    - generic [ref=f2e20]:
+      - generic [aria-hidden] [ref=f2e21]: 🎈
+      - heading "HOW DARE YOU!!!" [level=1] [ref=f2e22]
+      - paragraph [ref=f2e23]: This is a birthday card, not a negotiation! 😤
+      - button "Go back and say yes" [active] [ref=f2e24] [cursor=pointer]:
+        - generic [ref=f2e25]: Click back →
+  - status [ref=f2e17]: Birthday card introduction

@@ -1,0 +1,10 @@
+- dialog "HEY!! HAPPY BIRTHDAY ARIEL" [ref=f3e2]:
+  - generic [ref=f3e4]:
+    - heading "HEY!! HAPPY BIRTHDAY ARIEL" [level=1] [ref=f3e5]
+    - paragraph [ref=f3e6]: I made something for you
+    - paragraph [ref=f3e7]: Do you want to see it?
+    - generic [ref=f3e8]:
+      - button "Yes, I want to see it" [ref=f3e9] [cursor=pointer]:
+        - generic [ref=f3e10]: "Yes"
+      - button "No, I don't want to see it" [ref=f3e11] [cursor=pointer]:
+        - generic [ref=f3e12]: "No"
