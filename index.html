@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
-<style id="center-letter-fix">html,body{margin:0;padding:0;width:100%;min-height:100vh;overflow-x:hidden}body{display:flex;flex-direction:column;align-items:center;justify-content:center}.container,.wrapper,.letter-container,.letter-card,.letter-paper,.card,#letter,#letter-screen{margin-left:auto!important;margin-right:auto!important;left:auto!important;right:auto!important;transform:none!important;float:none!important}</style></head>
+<style id="center-letter-fix">html,body{margin:0;padding:0;width:100%;min-height:100vh;overflow-x:hidden}body{display:flex;flex-direction:column;align-items:center;justify-content:center}.container,.wrapper,.letter-container,.letter-card,.letter-paper,.card,#letter,#letter-screen{margin-left:auto!important;margin-right:auto!important;left:auto!important;right:auto!important;transform:none!important;float:none!important}</style><style id="center-letter-fix">html,body{margin:0!important;padding:0!important;width:100%!important;min-height:100vh!important;overflow-x:hidden!important}body{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}.container,.wrapper,.screen,.envelope-wrapper,.envelope-container,.letter-container,.letter-card,.letter-paper,.card,#letter,#letter-screen,#envelope-screen{margin-left:auto!important;margin-right:auto!important;left:auto!important;right:auto!important;float:none!important}.envelope,.envelope-box,.css-envelope{background:transparent!important;border:none!important;box-shadow:none!important}.envelope *,.envelope-box *,.css-envelope {opacity:0!important}#real-envelope-img{display:block;width:min(82vw,340px);height:auto;margin:0 auto 14px;border-radius:14px;cursor:pointer;filter:drop-shadow(0 18px 34px rgba(0,0,0,0.65));transition:transform 0.25s ease}#real-envelope-img:hover{transform:scale(1.03)}</style><script>document.addEventListener("DOMContentLoaded",function(){var env=document.querySelector(".envelope,.envelope-box,.css-envelope,[class='envelope']");if(!env)return;var c=document.createElement("canvas");var img=new Image();img.src="envelope.jpg";img.onload=function(){c.width=img.naturalWidth;c.height=img.naturalHeight;var ctx=c.getContext("2d");ctx.drawImage(img,0,0);var d=ctx.getImageData(0,0,c.width,c.height),p=d.data;for(var i=0;i<p.length;i+=4){if(p[i]>238&&p[i+1]>238&&p[i+2]>238)p[i+3]=0}ctx.putImageData(d,0,0);var out=document.createElement("img");out.id="real-envelope-img";out.alt="Birthday envelope";out.src=c.toDataURL("image/png");env.innerHTML="";env.style.background="transparent";env.style.border="none";env.style.boxShadow="none";env.appendChild(out)}});</script></head>
 <body>
     <!-- Confetti Canvas -->
     <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -142,6 +142,7 @@ Happiest birthday, my long-distance sister. No distance can ever change what you
     <script src="script.js"></script>
 </body>
 </html>
+
 
 
 
