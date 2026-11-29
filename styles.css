@@ -336,11 +336,30 @@ body::before {
     opacity: 0;
     visibility: hidden;
     transition: opacity var(--transition-slow), visibility var(--transition-slow);
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
 }
 
 .stage:not([hidden]) {
     opacity: 1;
     visibility: visible;
+}
+
+/* Letter stage: allow full vertical scrolling */
+.stage-letter {
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    display: block !important;
+    align-items: flex-start;
+    padding-top: var(--space-3xl);
+    padding-bottom: var(--space-3xl);
+}
+
+.stage-letter .stage-card {
+    margin-top: 0;
+    margin-bottom: var(--space-3xl);
 }
 
 .stage-card {
@@ -820,16 +839,21 @@ body::before {
     max-width: 480px;
     padding: var(--space-lg);
     overflow: visible;
+    display: block !important;
     height: auto !important;
     max-height: none !important;
 }
 
 .letter-container {
+    display: block !important;
     position: relative;
     width: 100%;
 }
 
 .letter-paper {
+    height: auto !important;
+    max-height: none !important;
+    display: block !important;
     position: relative;
     background: linear-gradient(180deg, #fffef8 0%, #fff8f0 100%);
     border-radius: var(--radius-md);
@@ -1043,6 +1067,9 @@ body::before {
     .stage-card,
     .btn,
     .letter-paper {
+    height: auto !important;
+    max-height: none !important;
+    display: block !important;
         transition: none !important;
     }
 }
@@ -1094,6 +1121,9 @@ body::before {
     }
 
     .letter-paper {
+    height: auto !important;
+    max-height: none !important;
+    display: block !important;
         border: 2px solid #000;
     }
 
