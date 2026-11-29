@@ -95,7 +95,10 @@ html {
     font-size: 16px;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-    height: 100%;
+    height: auto !important;
+    min-height: 100%;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
 }
 
 body {
@@ -103,13 +106,13 @@ body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.6;
-    min-height: 100vh;
-    overflow-x: hidden;
+    min-height: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
 }
 
 /* Subtle paper texture background */
@@ -817,6 +820,8 @@ body::before {
     max-width: 480px;
     padding: var(--space-lg);
     overflow: visible;
+    height: auto !important;
+    max-height: none !important;
 }
 
 .letter-container {
@@ -883,6 +888,9 @@ body::before {
     z-index: 2;
     padding: var(--space-xl) var(--space-lg);
     transition: opacity var(--transition-base), transform var(--transition-base), height var(--transition-slow);
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
 }
 
 .letter-content.collapsed {
@@ -898,6 +906,15 @@ body::before {
 
 .letter-content.hidden {
     display: none;
+}
+
+/* Letter contrast fix - ensure dark ink on paper */
+.letter, .letter-paper, .letter-content, .letter-body, .letter-paragraph,
+[class*="letter"] p, [class*="letter"] span, [class*="letter"] h1, [class*="letter"] h2, [class*="letter"] h3 {
+    color: #140e10 !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #140e10 !important;
+    text-shadow: none !important;
 }
 
 .letter-prompt {
