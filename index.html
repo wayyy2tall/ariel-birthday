@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Happy Birthday Ariel - A scrapbook-style birthday celebration">
+    <title>Happy Birthday Ariel 🎂</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Hero Section -->
+    <header class="hero" role="banner">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-line">HAPPY</span>
+                <span class="title-line">BIRTHDAY</span>
+                <span class="title-line name-line">ARIEL</span>
+            </h1>
+            <p class="hero-subtitle">Another trip around the sun, another year of you being wonderfully you</p>
+            <button class="celebrate-btn" id="celebrateBtn" aria-label="Trigger celebration confetti">
+                <span class="btn-icon" aria-hidden="true">🎉</span>
+                <span class="btn-text">Celebrate</span>
+            </button>
+        </div>
+        <div class="hero-sparkles" aria-hidden="true"></div>
+    </header>
+
+    <!-- Scrapbook Grid Section -->
+    <main class="scrapbook" role="main">
+        <div class="scrapbook-container">
+            <h2 class="section-title">About Ariel & Today's Energy</h2>
+
+            <!-- Card 1: Birthday Cake & Wishes (Illustrated) -->
+            <article class="scrap-card card-illustrated" data-card="cake">
+                <div class="card-paper">
+                    <div class="card-pin" aria-hidden="true"></div>
+                    <div class="card-content">
+                        <div class="illustration cake-illustration" aria-hidden="true">
+                            <svg viewBox="0 0 120 120" class="cake-svg">
+                                <!-- Cake base -->
+                                <path d="M20 85 L100 85 L100 95 Q100 100 95 100 L25 100 Q20 100 20 95 Z" fill="#FDF2F8" stroke="#F472B6" stroke-width="2"/>
+                                <!-- Frosting -->
+                                <path d="M25 85 Q30 70 35 85 Q40 70 45 85 Q50 70 55 85 Q60 70 65 85 Q70 70 75 85 Q80 70 85 85 Q90 70 95 85" fill="#FCE7F3" stroke="#F472B6" stroke-width="1.5"/>
+                                <!-- Candles -->
+                                <g class="candles">
+                                    <rect x="35" y="55" width="6" height="30" fill="#F472B6" rx="1"/>
+                                    <rect x="50" y="50" width="6" height="35" fill="#FB7185" rx="1"/>
+                                    <rect x="65" y="55" width="6" height="30" fill="#F472B6" rx="1"/>
+                                    <rect x="80" y="52" width="6" height="33" fill="#FB7185" rx="1"/>
+                                </g>
+                                <!-- Flames -->
+                                <g class="flames">
+                                    <path d="M38 55 Q36 48 38 42 Q40 48 42 55 Z" fill="#FEF08A"/>
+                                    <path d="M53 50 Q51 43 53 37 Q55 43 57 50 Z" fill="#FEF08A"/>
+                                    <path d="M68 55 Q66 48 68 42 Q70 48 72 55 Z" fill="#FEF08A"/>
+                                    <path d="M83 52 Q81 45 83 39 Q85 45 87 52 Z" fill="#FEF08A"/>
+                                </g>
+                                <!-- Sprinkles -->
+                                <g class="sprinkles" fill="none" stroke-width="2" stroke-linecap="round">
+                                    <line x1="30" y1="80" x2="30" y2="75" stroke="#F472B6"/>
+                                    <line x1="45" y1="78" x2="45" y2="72" stroke="#A78BFA"/>
+                                    <line x1="60" y1="80" x2="60" y2="75" stroke="#F472B6"/>
+                                    <line x1="75" y1="78" x2="75" y2="72" stroke="#A78BFA"/>
+                                    <line x1="90" y1="80" x2="90" y2="75" stroke="#F472B6"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Birthday Cake & Wishes</h3>
+                        <p class="card-text">Make a wish, blow the candles, and know that every single one is already on its way to coming true. You deserve the sweetest year yet.</p>
+                        <div class="card-tag">🎂</div>
+                    </div>
+                    <div class="card-tape tape-top" aria-hidden="true"></div>
+                    <div class="card-tape tape-bottom" aria-hidden="true"></div>
+                </div>
+            </article>
+
+            <!-- Card 2: Vibe & Goals for This Year (Torn Paper) -->
+            <article class="scrap-card card-torn" data-card="vibe">
+                <div class="card-paper torn-paper">
+                    <div class="card-paperclip" aria-hidden="true"></div>
+                    <div class="card-content">
+                        <h3 class="card-title handwritten">Vibe & Goals for This Year</h3>
+                        <ul class="vibe-list" role="list">
+                            <li><span class="vibe-bullet" aria-hidden="true">✦</span> More slow mornings with good coffee</li>
+                            <li><span class="vibe-bullet" aria-hidden="true">✦</span> Saying yes to adventures that scare you a little</li>
+                            <li><span class="vibe-bullet" aria-hidden="true">✦</span> Protecting your peace like it's precious (it is)</li>
+                            <li><span class="vibe-bullet" aria-hidden="true">✦</span> Creating things just for the joy of it</li>
+                            <li><span class="vibe-bullet" aria-hidden="true">✦</span> Letting go of what doesn't serve you anymore</li>
+                        </ul>
+                        <p class="card-text vibe-note">This year feels like a deep breath. The kind that steadies you.</p>
+                        <div class="card-tag">🌿</div>
+                    </div>
+                    <div class="card-tape tape-left" aria-hidden="true"></div>
+                </div>
+            </article>
+
+            <!-- Card 3: Reasons We Celebrate You (Interactive Flip Cards) -->
+            <article class="scrap-card card-flip" data-card="reasons">
+                <div class="card-paper">
+                    <div class="card-pin pin-angled" aria-hidden="true"></div>
+                    <div class="card-content">
+                        <h3 class="card-title">Reasons We Celebrate You</h3>
+                        <p class="card-text flip-instruction">Tap each card to flip →</p>
+                        <div class="flip-deck" role="list" aria-label="Reasons we celebrate Ariel">
+                            <div class="flip-card" role="listitem" tabindex="0" data-flipped="false">
+                                <div class="flip-inner">
+                                    <div class="flip-front">
+                                        <span class="flip-number">01</span>
+                                        <span class="flip-icon" aria-hidden="true">💛</span>
+                                    </div>
+                                    <div class="flip-back">
+                                        <p class="flip-reason">Your laugh is contagious — it makes every room warmer</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flip-card" role="listitem" tabindex="0" data-flipped="false">
+                                <div class="flip-inner">
+                                    <div class="flip-front">
+                                        <span class="flip-number">02</span>
+                                        <span class="flip-icon" aria-hidden="true">✨</span>
+                                    </div>
+                                    <div class="flip-back">
+                                        <p class="flip-reason">You see the best in people, even when they can't see it themselves</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flip-card" role="listitem" tabindex="0" data-flipped="false">
+                                <div class="flip-inner">
+                                    <div class="flip-front">
+                                        <span class="flip-number">03</span>
+                                        <span class="flip-icon" aria-hidden="true">🌱</span>
+                                    </div>
+                                    <div class="flip-back">
+                                        <p class="flip-reason">Your growth mindset inspires everyone around you to be better</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flip-card" role="listitem" tabindex="0" data-flipped="false">
+                                <div class="flip-inner">
+                                    <div class="flip-front">
+                                        <span class="flip-number">04</span>
+                                        <span class="flip-icon" aria-hidden="true">🤝</span>
+                                    </div>
+                                    <div class="flip-back">
+                                        <p class="flip-reason">You show up — really show up — for the people you love</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flip-card" role="listitem" tabindex="0" data-flipped="false">
+                                <div class="flip-inner">
+                                    <div class="flip-front">
+                                        <span class="flip-number">05</span>
+                                        <span class="flip-icon" aria-hidden="true">🎨</span>
+                                    </div>
+                                    <div class="flip-back">
+                                        <p class="flip-reason">Your creativity and perspective make the world more interesting</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flip-card" role="listitem" tabindex="0" data-flipped="false">
+                                <div class="flip-inner">
+                                    <div class="flip-front">
+                                        <span class="flip-number">06</span>
+                                        <span class="flip-icon" aria-hidden="true">☁️</span>
+                                    </div>
+                                    <div class="flip-back">
+                                        <p class="flip-reason">You bring a rare kind of calm to every storm</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-tag">💝</div>
+                    </div>
+                    <div class="card-tape tape-top" aria-hidden="true"></div>
+                    <div class="card-tape tape-bottom" aria-hidden="true"></div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Bottom Banner / Ribbon -->
+    <footer class="birthday-banner" role="contentinfo">
+        <div class="banner-content">
+            <div class="banner-ribbon" aria-hidden="true"></div>
+            <p class="banner-text">Happy Birthday, Ariel. Here's to a year of peace, growth, and moments that make your heart full.</p>
+            <button class="banner-btn" id="openNoteBtn" aria-label="Open birthday note" aria-expanded="false" aria-controls="noteModal">
+                <span class="btn-icon" aria-hidden="true">💌</span>
+                <span class="btn-text">Open Birthday Note</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Birthday Note Modal/Drawer -->
+    <div class="modal-overlay" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteTitle" hidden>
+        <div class="modal-drawer">
+            <div class="modal-header">
+                <h2 id="noteTitle" class="modal-title">A Birthday Note for You</h2>
+                <button class="modal-close" id="closeNoteBtn" aria-label="Close birthday note">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-content">
+                <div class="note-paper">
+                    <p class="note-text">Dear Ariel,</p>
+                    <p class="note-text">I've been thinking about what to write in this space — something that captures what you mean to the people lucky enough to know you. The truth is, there aren't enough words, but I'll try.</p>
+                    <p class="note-text">You have this quiet way of making everything better. Not with grand gestures, but with the way you listen — really listen. The way you remember the small things. The way you create space for people to be exactly who they are, no performance needed.</p>
+                    <p class="note-text">This past year, I've watched you navigate things with a grace that doesn't shout but speaks volumes. You've grown in ways that matter — the kind that shows up in how you treat yourself, how you set boundaries, how you choose what deserves your energy.</p>
+                    <p class="note-text">So this birthday, my wish for you isn't about big achievements or milestone moments (though those will come). It's simpler: I hope you feel deeply celebrated today. I hope you rest without guilt. I hope you eat the cake, take up space, and know — truly know — that you are loved, exactly as you are.</p>
+                    <p class="note-text signature">With so much love,<br><span class="signature-name">Your biggest fan 💛</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
