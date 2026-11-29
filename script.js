@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Ariel's Birthday Website - Interactive Script
  * Stage-based interactive birthday card experience
  * No dependencies - vanilla JS only
